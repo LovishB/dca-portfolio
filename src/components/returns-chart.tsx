@@ -1,5 +1,6 @@
 "use client";
 
+import { useState, useEffect } from "react";
 import {
   AreaChart,
   Area,
@@ -18,13 +19,24 @@ interface ReturnsChartProps {
 }
 
 export function ReturnsChart({ snapshots }: ReturnsChartProps) {
+  const [isMobile, setIsMobile] = useState(false);
+
+  useEffect(() => {
+    const check = () => setIsMobile(window.innerWidth <= 400);
+    check();
+    window.addEventListener("resize", check);
+    return () => window.removeEventListener("resize", check);
+  }, []);
+
   const data = snapshots.map((s) => ({
     ...s,
     dateLabel: formatDate(s.date),
   }));
 
+  const tickFontSize = isMobile ? 9 : 11;
+
   return (
-    <div className="dca-card animate-fade-in-up stagger-6" style={{ padding: "20px 22px" }}>
+    <div className="dca-card animate-fade-in-up stagger-6" style={{ padding: isMobile ? "16px 12px" : "20px 22px" }}>
       <h2
         className="card-header-accent"
         style={{
@@ -37,9 +49,9 @@ export function ReturnsChart({ snapshots }: ReturnsChartProps) {
       >
         Portfolio Performance
       </h2>
-      <div style={{ height: "350px", width: "100%" }}>
+      <div style={{ height: isMobile ? "280px" : "350px", width: "100%" }}>
         <ResponsiveContainer width="100%" height="100%">
-          <AreaChart data={data}>
+          <AreaChart data={data} margin={isMobile ? { left: -10, right: 5, top: 5, bottom: 0 } : undefined}>
             <defs>
               <linearGradient id="goldGradient" x1="0" y1="0" x2="0" y2="1">
                 <stop offset="0%" stopColor="rgba(200,150,46,0.18)" />
@@ -60,7 +72,7 @@ export function ReturnsChart({ snapshots }: ReturnsChartProps) {
             <XAxis
               dataKey="dateLabel"
               tick={{
-                fontSize: 11,
+                fontSize: tickFontSize,
                 fill: "#9e9a90",
                 fontFamily: "'JetBrains Mono', monospace",
               }}
@@ -68,8 +80,9 @@ export function ReturnsChart({ snapshots }: ReturnsChartProps) {
               tickLine={false}
             />
             <YAxis
+              width={isMobile ? 45 : 60}
               tick={{
-                fontSize: 11,
+                fontSize: tickFontSize,
                 fill: "#9e9a90",
                 fontFamily: "'JetBrains Mono', monospace",
               }}
@@ -111,7 +124,7 @@ export function ReturnsChart({ snapshots }: ReturnsChartProps) {
               }
               wrapperStyle={{
                 fontFamily: "'DM Sans', sans-serif",
-                fontSize: "11px",
+                fontSize: isMobile ? "9px" : "11px",
                 fontWeight: 600,
                 color: "#9e9a90",
                 textTransform: "uppercase" as const,

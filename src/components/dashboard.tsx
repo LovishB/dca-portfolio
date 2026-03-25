@@ -63,7 +63,7 @@ export function Dashboard() {
 
   return (
     <div className="space-y-6">
-      <header className="animate-fade-in-up flex items-start justify-between">
+      <header className="animate-fade-in-up flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
         <div className="flex items-start gap-3">
           <img
             src="https://assets.coingecko.com/coins/images/1/standard/bitcoin.png"
@@ -97,7 +97,7 @@ export function Dashboard() {
             </p>
           </div>
         </div>
-        <div style={{ textAlign: "right" }}>
+        <div className="sm:text-right">
           <p className="label-uppercase" style={{ marginBottom: "4px" }}>
             Current BTC Price
           </p>

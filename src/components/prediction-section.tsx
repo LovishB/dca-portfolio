@@ -1,5 +1,6 @@
 "use client";
 
+import { useState, useEffect } from "react";
 import {
   LineChart,
   Line,
@@ -21,11 +22,21 @@ interface PredictionSectionProps {
 export function PredictionSection({
   predictions,
 }: PredictionSectionProps) {
+  const [isMobile, setIsMobile] = useState(false);
+
+  useEffect(() => {
+    const check = () => setIsMobile(window.innerWidth <= 400);
+    check();
+    window.addEventListener("resize", check);
+    return () => window.removeEventListener("resize", check);
+  }, []);
+
+  const tickFontSize = isMobile ? 9 : 11;
 
   return (
     <div className="space-y-4">
       {/* Chart card */}
-      <div className="dca-card animate-fade-in-up stagger-7" style={{ padding: "20px 22px" }}>
+      <div className="dca-card animate-fade-in-up stagger-7" style={{ padding: isMobile ? "16px 12px" : "20px 22px" }}>
         <h2
           className="card-header-accent"
           style={{
@@ -38,9 +49,9 @@ export function PredictionSection({
         >
           24-Month Projection
         </h2>
-        <div style={{ height: "350px", width: "100%" }}>
+        <div style={{ height: isMobile ? "280px" : "350px", width: "100%" }}>
           <ResponsiveContainer width="100%" height="100%">
-            <LineChart data={predictions}>
+            <LineChart data={predictions} margin={isMobile ? { left: -10, right: 5, top: 5, bottom: 0 } : undefined}>
               <CartesianGrid
                 strokeDasharray="3 3"
                 stroke="rgba(0,0,0,0.03)"
@@ -49,17 +60,18 @@ export function PredictionSection({
               <XAxis
                 dataKey="date"
                 tick={{
-                  fontSize: 11,
+                  fontSize: tickFontSize,
                   fill: "#9e9a90",
                   fontFamily: "'JetBrains Mono', monospace",
                 }}
-                interval={3}
+                interval={isMobile ? 5 : 3}
                 axisLine={{ stroke: "#e2e0da" }}
                 tickLine={false}
               />
               <YAxis
+                width={isMobile ? 45 : 60}
                 tick={{
-                  fontSize: 11,
+                  fontSize: tickFontSize,
                   fill: "#9e9a90",
                   fontFamily: "'JetBrains Mono', monospace",
                 }}
@@ -111,11 +123,11 @@ export function PredictionSection({
                 }}
                 wrapperStyle={{
                   fontFamily: "'DM Sans', sans-serif",
-                  fontSize: "11px",
+                  fontSize: isMobile ? "9px" : "11px",
                   fontWeight: 600,
                   color: "#9e9a90",
                   textTransform: "uppercase" as const,
-                  letterSpacing: "0.5px",
+                  letterSpacing: isMobile ? "0.3px" : "0.5px",
                 }}
               />
               <Line

@@ -28,7 +28,7 @@ function StatCard({ label, value, subValue, accent, stagger }: StatCardProps) {
   return (
     <div
       className={`dca-card animate-fade-in-up stagger-${stagger}`}
-      style={{ padding: "20px 22px" }}
+      style={{ padding: "16px 14px" }}
     >
       <p className="label-uppercase" style={{ marginBottom: "10px" }}>
         {label}
@@ -68,7 +68,7 @@ export function SummaryCards({ summary }: SummaryCardsProps) {
   const isPositive = summary.returnUsd >= 0;
 
   return (
-    <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+    <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
       <StatCard
         label="Total BTC"
         value={formatBtc(summary.totalBtc)}
