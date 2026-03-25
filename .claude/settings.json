@@ -10,7 +10,9 @@
       "Bash(yes \"\")",
       "Bash(npx create-next-app@latest . --typescript --tailwind --eslint --app --src-dir --import-alias \"@/*\" --use-npm --no-turbopack)",
       "Bash(npm install:*)",
-      "Bash(npx shadcn@latest init -d)"
+      "Bash(npx shadcn@latest init -d)",
+      "Bash(npx shadcn@latest add table card skeleton badge -y)",
+      "Bash(npm run:*)"
     ]
   }
 }
